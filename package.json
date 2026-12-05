@@ -1,0 +1,17 @@
+{
+  "name": "grok-x-subnet-watch",
+  "version": "0.1.0",
+  "description": "Headless Grok Build CLI as an X data source for Bittensor subnets: monitored accounts, open conversations, verified X-to-YouTube video mirrors. Zero dependencies.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "accounts": "node bin/fetch-accounts.js",
+    "conversations": "node bin/fetch-conversations.js",
+    "mirrors": "node bin/resolve-video-mirrors.js"
+  },
+  "keywords": ["grok", "xai", "grok-build", "bittensor", "tao", "x", "twitter", "monitoring"]
+}

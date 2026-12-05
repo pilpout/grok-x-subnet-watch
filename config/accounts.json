@@ -1,0 +1,12 @@
+{
+  "$description": "Public X accounts monitored by bin/fetch-accounts.js. youtubeChannelId is optional: when set, a video mirror must come from that exact channel.",
+  "accounts": [
+    { "handle": "opentensor" },
+    { "handle": "const_reborn" },
+    { "handle": "TAOTemplar", "youtubeChannelId": "UC92OMuTHmkrk0Crz5Xqi-5w" },
+    { "handle": "mogmachine" },
+    { "handle": "markjeffrey" },
+    { "handle": "Pritensor" },
+    { "handle": "SubnetStats" }
+  ]
+}

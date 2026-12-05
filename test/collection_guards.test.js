@@ -199,3 +199,9 @@ test('a timeout kills subprocesses holding stdout open and settles promptly', { 
   await new Promise(resolve => setTimeout(resolve, 1400));
   assert.equal(fs.existsSync(marker), false, 'the descendant must stop with its parent');
 });
+
+test('an outdated CLI is named, so the fix is `grok update`', { skip: process.platform === 'win32' }, async t => {
+  const dir = fakeGrok(t, 'fake-grok-old-', `process.stdout.write(JSON.stringify({ type: 'error', message: 'API error (status 426 Upgrade Required): Your Grok CLI version (1.0.5) is outdated.' }));
+process.exitCode = 1;`);
+  await assert.rejects(runGrok(['-p', 'fixture'], { cwd: dir, timeoutMs: 5000, grokConfig }), /GROK_CLI_OUTDATED/);
+});

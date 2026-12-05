@@ -14,6 +14,8 @@ It answers three different questions:
 
 This is extracted from a personal Bittensor analysis dashboard, where the
 collectors have run every morning on a small ARM VM since August 2026.
+Example run (Grok CLI 1.0.104): one account over 48 h returned 6 posts in 57 s
+for ~70k tokens.
 
 ## Why it exists
 
@@ -48,7 +50,10 @@ and tested, in this repo.
    so ids are checked against the requested window (`timestampPlausible`), but
    a forged id passes that check by construction. It catches crude invention,
    nothing more, and the field name says so.
-6. **Cost is the real limit.** The X search tool returns ~10 posts per call, so
+6. **Keep the CLI updated.** The server rejects old CLI versions with HTTP 426,
+   and the CLI then exits with a bare code 1. This is reported as
+   `GROK_CLI_OUTDATED` so the fix (`grok update`) is obvious.
+7. **Cost is the real limit.** The X search tool returns ~10 posts per call, so
    Grok paginates: ~260k tokens for 3 accounts over 1 day, ~870k over 7 days.
    One big call for 7 accounts went past 600 s; batches of 2 accounts, 2 at a
    time, bound the wall-clock time and isolate a failing batch.
@@ -92,7 +97,7 @@ and tested, in this repo.
 ## Usage
 
 ```bash
-npm test                                   # 48 offline tests, no Grok call
+npm test                                   # 49 offline tests, no Grok call
 
 node bin/fetch-accounts.js                 # accounts in config/accounts.json, last 24 h
 node bin/fetch-accounts.js --handles=opentensor --hours=48
